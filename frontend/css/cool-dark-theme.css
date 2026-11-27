@@ -1,0 +1,152 @@
+/* SplitSmart — Cool Dark Aesthetic
+   Midnight navy / graphite / electric lavender / icy blue.
+   Load AFTER dashboard.css. No green tones. */
+
+:root {
+  color-scheme: dark;
+  --ss-bg: #0d1019;
+  --ss-sidebar: #111624;
+  --ss-panel: #171d2b;
+  --ss-panel-2: #1c2434;
+  --ss-panel-hover: #222c40;
+  --ss-border: rgba(164, 178, 215, .13);
+  --ss-text: #edf0fb;
+  --ss-muted: #929bb4;
+  --ss-lavender: #a99aff;
+  --ss-lavender-strong: #8b78f6;
+  --ss-blue: #75baff;
+  --ss-cyan: #78d9e8;
+  --ss-peach: #ffad9b;
+  --ss-shadow: 0 18px 50px rgba(0, 0, 0, .24);
+}
+
+html, body {
+  background: var(--ss-bg) !important;
+  color: var(--ss-text) !important;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 82% 0%, rgba(112, 132, 255, .10), transparent 34%),
+    radial-gradient(ellipse at 5% 85%, rgba(100, 190, 225, .055), transparent 32%) !important;
+}
+
+.sidebar, .side-bar, aside, .app-sidebar {
+  background: rgba(17, 22, 36, .96) !important;
+  border-color: var(--ss-border) !important;
+  color: var(--ss-text) !important;
+}
+
+main, .main-content, .content, .dashboard-content {
+  color: var(--ss-text) !important;
+}
+
+.card, .stat-card, .chart-card, .panel, .group-card, .activity-card,
+.recent-card, .welcome-card, .dashboard-card, .content-card {
+  background: linear-gradient(145deg, rgba(29, 37, 55, .98), rgba(21, 27, 41, .98)) !important;
+  border: 1px solid var(--ss-border) !important;
+  box-shadow: var(--ss-shadow) !important;
+  color: var(--ss-text) !important;
+}
+
+.card:hover, .group-card:hover, .dashboard-card:hover {
+  border-color: rgba(169, 154, 255, .34) !important;
+  transform: translateY(-2px);
+  transition: .2s ease;
+}
+
+h1, h2, h3, h4, .heading, .card-title {
+  color: #f2f3ff !important;
+}
+
+p, label, .muted, .subtitle, .description, small {
+  color: var(--ss-muted);
+}
+
+a, .link {
+  color: var(--ss-blue) !important;
+}
+
+button, .btn, .primary-button, a.button {
+  background: linear-gradient(135deg, #a99aff, #7f8df7) !important;
+  color: #111426 !important;
+  border: 0 !important;
+  box-shadow: 0 8px 22px rgba(139, 120, 246, .22) !important;
+}
+
+button:hover, .btn:hover, .primary-button:hover, a.button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+input, select, textarea {
+  background: #111827 !important;
+  border: 1px solid rgba(164, 178, 215, .20) !important;
+  color: var(--ss-text) !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #727d98 !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: var(--ss-lavender) !important;
+  box-shadow: 0 0 0 3px rgba(169, 154, 255, .13) !important;
+}
+
+.nav-item, .sidebar a, .menu-item {
+  color: #aab3ca !important;
+}
+
+.nav-item:hover, .sidebar a:hover, .menu-item:hover,
+.nav-item.active, .sidebar a.active, .menu-item.active {
+  background: rgba(169, 154, 255, .12) !important;
+  color: #d9d2ff !important;
+}
+
+.badge, .tag, .pill {
+  background: rgba(120, 217, 232, .12) !important;
+  color: var(--ss-cyan) !important;
+  border: 1px solid rgba(120, 217, 232, .18) !important;
+}
+
+hr, .divider, .separator {
+  border-color: var(--ss-border) !important;
+}
+
+table, th, td {
+  border-color: var(--ss-border) !important;
+  color: var(--ss-text);
+}
+
+thead, th {
+  color: #b8c1d9 !important;
+}
+
+.toast, .notification, .dropdown-menu, .modal, .popover {
+  background: #1a2232 !important;
+  color: var(--ss-text) !important;
+  border: 1px solid var(--ss-border) !important;
+  box-shadow: var(--ss-shadow) !important;
+}
+
+/* Accent classes used by the existing dashboard */
+.accent, .stat-icon, .icon-wrap, .avatar-ring {
+  background: rgba(169, 154, 255, .14) !important;
+  color: var(--ss-lavender) !important;
+}
+
+.positive, .success, .income {
+  color: #78d9e8 !important;
+}
+
+.negative, .danger, .expense {
+  color: #ffad9b !important;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-color: #39445f #111624;
+  scrollbar-width: thin;
+}

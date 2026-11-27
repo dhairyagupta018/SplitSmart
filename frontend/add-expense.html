@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf7f1"><title>Add an expense | SplitSmart</title>
+  <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/app-pages.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard.html">Split<span>Smart</span></a><div class="workspace-label">WORKSPACE</div>
+    <nav class="main-nav">
+      <a class="nav-link" href="dashboard.html"><span class="nav-icon">⌂</span>Overview</a>
+      <a class="nav-link" href="groups.html"><span class="nav-icon">◫</span>Groups</a>
+      <a class="nav-link active" href="expenses.html"><span class="nav-icon">↗</span>Expenses</a>
+      <a class="nav-link" href="settlements.html"><span class="nav-icon">⇄</span>Settlements</a>
+      <a class="nav-link" href="insights.html"><span class="nav-icon">▥</span>Insights</a>
+      <a class="nav-link" href="notifications.html"><span class="nav-icon">♧</span>Notifications</a>
+      <a class="nav-link" href="profile.html"><span class="nav-icon">○</span>Profile</a>
+      <a class="nav-link" href="create-group.html"><span class="nav-icon">＋</span>Create group</a>
+    </nav>
+    <div class="sidebar-bottom"><button class="profile-mini" id="profile-mini"><span class="mini-avatar" id="mini-avatar">S</span><span class="mini-user"><strong id="mini-name">Your account</strong><small id="mini-username">SplitSmart member</small></span></button><button class="logout-link" id="logout-button">↪ Log out</button></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><button class="mobile-menu" id="mobile-menu">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong>Add an expense</strong></div><div class="topbar-right"><span class="today-pill">SplitSmart workspace</span><span class="top-avatar" id="top-avatar">S</span></div></header>
+    <div class="content-wrap">
+      <section class="page-heading"><div><div class="eyebrow">SPLITSMART WORKSPACE</div><h1>Add an expense</h1><p>Record who paid and how the cost is shared.</p></div><a class="button button-plain" href="expenses.html">View expenses →</a></section>
+      <div id="page-status" class="status" hidden></div>
+      <form id="expense-form" class="expense-layout">
+        <section class="panel expense-main-panel">
+          <div class="expense-section-head"><span class="expense-step">01</span><div><h2>Expense details</h2><p>Tell us what the group spent on.</p></div></div>
+          <div class="form-grid">
+            <div class="field full"><label for="group-id">Group</label><select id="group-id" required><option value="">Loading your groups…</option></select></div>
+            <div class="field full"><label for="title">Expense title</label><input id="title" maxlength="120" required placeholder="e.g. Dinner, electricity bill"></div>
+            <div class="field"><label for="amount">Total amount (₹)</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="0.00"></div>
+            <div class="field"><label for="category">Category</label><select id="category"><option>Food</option><option>Groceries</option><option>Electricity</option><option>Laundry</option><option>Rent</option><option>Transport</option><option>Shopping</option><option>Mess</option><option>Maintenance</option><option>Other</option></select></div>
+            <div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
+            <div class="field"><label for="paid-by">Paid by</label><select id="paid-by" required disabled><option value="">Choose group first</option></select></div>
+            <div class="field full"><label for="note">Note (optional)</label><textarea id="note" maxlength="500" placeholder="Add details about this expense"></textarea></div>
+          </div>
+        </section>
+        <section class="panel split-panel">
+          <div class="expense-section-head"><span class="expense-step rose-step">02</span><div><h2>Split between members</h2><p>Choose who shares this expense.</p></div></div>
+          <div class="split-toolbar"><div class="split-mode-control"><button type="button" class="split-mode active" data-mode="equal">Equally</button><button type="button" class="split-mode" data-mode="custom">Custom amounts</button></div><span id="member-count" class="member-count">0 members</span></div>
+          <div id="member-list" class="member-list"><div class="member-empty">Choose a group to load its members.</div></div>
+          <div class="split-summary">
+            <div><span>Total expense</span><strong id="summary-total">₹0.00</strong></div>
+            <div><span>Allocated</span><strong id="summary-allocated">₹0.00</strong></div>
+            <div class="summary-remaining"><span>Remaining</span><strong id="summary-remaining">₹0.00</strong></div>
+          </div>
+          <p id="split-hint" class="split-hint">Select a group. The amount will be divided equally among selected members.</p>
+          <button class="button button-primary save-expense-button" id="save-expense" type="submit">Save expense and split →</button>
+          <p class="muted split-footnote">Amounts are stored in paise for accurate calculations. The split must add up to the exact total.</p>
+        </section>
+      </form>
+      <footer class="footer-note">SplitSmart · Shared spending, made simpler.</footer>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/add-expense.js"></script>
+</body></html>

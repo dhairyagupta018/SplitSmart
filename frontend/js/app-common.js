@@ -1,0 +1,7 @@
+import {supabase} from "./supabase-config.js";
+export const $=id=>document.getElementById(id);
+export const money=p=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format((Number(p)||0)/100);
+export function status(msg,kind=""){const el=$("page-status");if(el){el.hidden=false;el.textContent=msg;el.className="status "+kind;}}
+export function toast(msg){const el=$("toast");if(!el)return;el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2500);}
+export async function requireUser(){const {data:{user},error}=await supabase.auth.getUser();if(error||!user){location.href="login.html";return null;}const {data:p}=await supabase.from("profiles").select("full_name,username").eq("id",user.id).maybeSingle();const name=p?.full_name||user.user_metadata?.full_name||user.email?.split("@")[0]||"Member";if($("mini-name"))$("mini-name").textContent=name;if($("mini-username"))$("mini-username").textContent=p?.username?"@"+p.username:"SplitSmart member";if($("mini-avatar"))$("mini-avatar").textContent=name.split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();if($("top-avatar"))$("top-avatar").textContent=name[0].toUpperCase();return user;}
+$("logout-button")?.addEventListener("click",async()=>{await supabase.auth.signOut();location.href="login.html";});$("mobile-menu")?.addEventListener("click",()=>$("sidebar")?.classList.toggle("sidebar-open"));$("profile-mini")?.addEventListener("click",()=>location.href="profile.html");

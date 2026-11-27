@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Notifications · SplitSmart</title>
+  <link rel="stylesheet" href="css/notifications.css">
+  <script type="module" src="js/notifications.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="wordmark" href="dashboard.html">SplitSmart</a><a class="back-link" href="dashboard.html">← Dashboard</a></header>
+    <section class="intro"><div><p class="eyebrow">YOUR ACTIVITY</p><h1>Notifications</h1><p class="subheading">Group updates, expense activity and payment confirmations, all in one place.</p></div><button id="mark-all" class="soft-button" type="button">Mark all as read</button></section>
+    <section class="summary"><div><span class="summary-label">Unread</span><strong id="unread-count">—</strong></div><div><span class="summary-label">All notifications</span><strong id="total-count">—</strong></div><div><span class="summary-label">Live updates</span><strong class="live-state"><i></i> Connected</strong></div></section>
+    <div id="page-status" class="status" hidden></div>
+    <nav class="filters" aria-label="Notification filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="unread">Unread</button><button class="filter" data-filter="expense">Expenses</button><button class="filter" data-filter="settlement">Payments</button><button class="filter" data-filter="group_member">Groups</button></nav>
+    <section id="notification-list" class="notification-list"><div class="empty">Loading your notifications…</div></section>
+    <footer>SplitSmart · Your group activity, kept in sync.</footer>
+  </main>
+</body>
+</html>

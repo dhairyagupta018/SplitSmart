@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Details · SplitSmart</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/group-details.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="dashboard.html">SplitSmart</a>
+      <a class="back-link" href="dashboard.html">← Dashboard</a>
+    </header>
+
+    <section class="group-heading panel">
+      <div>
+        <p class="eyebrow">YOUR SHARED SPACE</p>
+        <h1 id="group-name">Loading group…</h1>
+        <p id="group-meta" class="muted">Loading group information</p>
+      </div>
+      <span class="group-pill">Group</span>
+    </section>
+
+    <section class="members-panel panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PEOPLE IN THIS GROUP</p>
+          <h2>Members <span id="member-count" class="count-pill">—</span></h2>
+        </div>
+        <button id="open-add-member" class="primary-button" type="button">＋ Add member</button>
+      </div>
+
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+      <div id="members-list" class="members-list">
+        <p class="muted">Loading members…</p>
+      </div>
+    </section>
+
+    <section id="add-member-panel" class="add-panel panel" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">INVITE A REGISTERED USER</p>
+          <h2>Add a member</h2>
+        </div>
+        <button id="close-add-member" class="icon-button" type="button" aria-label="Close">×</button>
+      </div>
+      <label for="username-search">Search by unique username</label>
+      <div class="search-row">
+        <span class="at-symbol">@</span>
+        <input id="username-search" type="text" placeholder="Enter username" autocomplete="off" maxlength="30">
+        <button id="search-button" class="secondary-button" type="button">Search</button>
+      </div>
+      <p class="hint">Enter at least 2 characters. Search matches usernames beginning with your text.</p>
+      <div id="search-results" class="search-results">
+        <p class="muted">Search for a registered SplitSmart username.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/group-details.js"></script>
+</body>
+</html>

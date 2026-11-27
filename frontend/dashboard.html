@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#faf7f1">
+
+    <title>Dashboard | SplitSmart</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <a class="brand" href="dashboard.html">SplitSmart</a>
+
+            <div class="nav-label">MAIN MENU</div>
+
+            <nav class="nav-links">
+                <a class="nav-link active" href="dashboard.html">Overview</a>
+                <a class="nav-link" href="groups.html">My Groups</a>
+                <a class="nav-link" href="create-group.html">Create Group</a>
+                <a class="nav-link" href="settlements.html">Settlements</a>
+                <a class="nav-link" href="notifications.html">Notifications</a>
+            </nav>
+
+            <div class="nav-label">MANAGE</div>
+
+            <nav class="nav-links">
+                <a class="nav-link" href="profile.html">My Profile</a>
+                <a class="nav-link" href="analytics.html">Analytics</a>
+                <a class="nav-link" href="budgets.html">Budgets</a>
+                <a class="nav-link" href="recurring.html">Recurring Expenses</a>
+                <a class="nav-link" href="scan-bill.html">Scan a Bill</a>
+                <a class="nav-link" href="ai-assistant.html">AI Assistant</a>
+                <a class="nav-link" href="activity.html">Activity History</a>
+                <a class="nav-link" href="hostel.html">Hostel Management</a>
+                <a class="nav-link" href="export.html">Export Reports</a>
+                <a class="nav-link" href="settings.html">Settings</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    Make shared spending simpler.
+                </div>
+                <button id="logout-button" class="logout-button" type="button">
+                    Log out
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="welcome-heading">
+                    <div class="eyebrow">YOUR FINANCIAL SPACE</div>
+                    <h1>Overview</h1>
+                    <p>Your groups, expenses and balances in one place.</p>
+                </div>
+
+                <div class="user-area">
+                    <div class="user-details">
+                        <span id="welcome-name">Loading...</span>
+                        <small id="welcome-username">Your account</small>
+                    </div>
+                    <img
+                        id="user-avatar"
+                        class="user-avatar"
+                        src="https://placehold.co/80x80/e9e1f3/594a70?text=S"
+                        alt="Profile picture"
+                    >
+                </div>
+            </header>
+
+            <div id="dashboard-message" class="message" role="status"></div>
+
+            <section class="welcome-card">
+                <div>
+                    <div class="eyebrow">WELCOME BACK</div>
+                    <h2 id="welcome-title">Hello!</h2>
+                    <p>Keep track of shared expenses without the confusion.</p>
+                    <div class="welcome-actions">
+                        <a class="primary-button" href="create-group.html">Create a group</a>
+                        <a class="secondary-button" href="groups.html">View my groups</a>
+                    </div>
+                </div>
+                <div class="welcome-decoration" aria-hidden="true">
+                    <div class="decoration-circle circle-one"></div>
+                    <div class="decoration-circle circle-two"></div>
+                    <div class="decoration-card">
+                        <span>Shared spending</span>
+                        <strong>Made simpler.</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card lavender-card">
+                    <div class="stat-top">
+                        <span>Total groups</span>
+                        <span class="stat-symbol">G</span>
+                    </div>
+                    <strong id="total-groups">0</strong>
+                    <small>Groups you belong to</small>
+                </article>
+
+                <article class="stat-card rose-card">
+                    <div class="stat-top">
+                        <span>Total expenses</span>
+                        <span class="stat-symbol">₹</span>
+                    </div>
+                    <strong id="total-expenses">₹0</strong>
+                    <small>Recorded in your groups</small>
+                </article>
+
+                <article class="stat-card blue-card">
+                    <div class="stat-top">
+                        <span>You paid</span>
+                        <span class="stat-symbol">↑</span>
+                    </div>
+                    <strong id="total-paid">₹0</strong>
+                    <small>Expenses paid by you</small>
+                </article>
+
+                <article class="stat-card peach-card">
+                    <div class="stat-top">
+                        <span>Your net balance</span>
+                        <span class="stat-symbol">↔</span>
+                    </div>
+                    <strong id="net-balance">₹0</strong>
+                    <small id="balance-description">Paid minus your assigned shares</small>
+                </article>
+            </section>
+
+            <section class="dashboard-grid">
+                <article class="content-card chart-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Expense overview</h3>
+                            <p>Spending by category across your groups.</p>
+                        </div>
+                        <a href="analytics.html">Full analytics →</a>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="expense-chart"></canvas>
+                    </div>
+                    <div id="chart-empty" class="empty-state hidden">
+                        Add expenses to see your spending breakdown.
+                    </div>
+                </article>
+
+                <article class="content-card quick-actions-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Quick actions</h3>
+                            <p>Get things done faster.</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <a href="add-expense.html" class="quick-action">
+                            <span class="action-icon lavender-icon">+</span>
+                            <span>
+                                <strong>Add expense</strong>
+                                <small>Record a shared payment</small>
+                            </span>
+                            <span class="action-arrow">→</span>
+                        </a>
+
+                        <a href="scan-bill.html" class="quick-action">
+                            <span class="action-icon rose-icon">▤</span>
+                            <span>
+                                <strong>Scan a bill</strong>
+                                <small>Extract receipt details</small>
+                            </span>
+                            <span class="action-arrow">→</span>
+                        </a>
+
+                        <a href="ai-assistant.html" class="quick-action">
+                            <span class="action-icon blue-icon">✳</span>
+                            <span>
+                                <strong>AI assistant</strong>
+                                <small>Describe an expense</small>
+                            </span>
+                            <span class="action-arrow">→</span>
+                        </a>
+
+                        <a href="settlements.html" class="quick-action">
+                            <span class="action-icon peach-icon">↔</span>
+                            <span>
+                                <strong>Settle balances</strong>
+                                <small>Review who owes whom</small>
+                            </span>
+                            <span class="action-arrow">→</span>
+                        </a>
+                    </div>
+                </article>
+            </section>
+
+            <section class="dashboard-grid lower-grid">
+
+                <article class="content-card groups-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Your groups</h3>
+                            <p>Groups shared with your account.</p>
+                        </div>
+                        <a href="groups.html">View all →</a>
+                    </div>
+
+                    <div id="groups-list" class="groups-list">
+                        <div class="loading-state">Loading your groups...</div>
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Recent expenses</h3>
+                            <p>Latest recorded transactions.</p>
+                        </div>
+                        <a href="analytics.html">View all →</a>
+                    </div>
+
+                    <div id="recent-expenses" class="recent-expenses">
+                        <div class="loading-state">Loading expenses...</div>
+                    </div>
+                </article>
+            </section>
+
+            <footer class="dashboard-footer">
+                <span>SplitSmart</span>
+                <span>Shared expenses, clearer decisions.</span>
+            </footer>
+
+        </main>
+    </div>
+</body>
+</html>

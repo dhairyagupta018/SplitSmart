@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --cream: #faf7f1;
+  --paper: #fffdfa;
+  --ink: #302b39;
+  --muted: #827b8b;
+  --line: #ece5e9;
+  --lav: #e9e1f3;
+  --lav-dark: #75658f;
+  --rose: #f3e1e5;
+  --rose-dark: #936b78;
+  --blue: #e5edf6;
+  --blue-dark: #708ca7;
+  --peach: #f7e9dc;
+  --shadow: 0 12px 35px rgba(57, 43, 68, .055);
+  --radius: 19px;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body { background: var(--cream) !important; color: var(--ink) !important; font-family: 'DM Sans', sans-serif !important; }
+h1, h2, h3, .brand, .wordmark { font-family: 'Manrope', sans-serif !important; }
+a { color: inherit; }
+button, input, select, textarea { font-family: 'DM Sans', sans-serif; }
+
+/* Shared workspace navigation */
+.sidebar {
+  background: var(--paper) !important;
+  border-color: var(--line) !important;
+  box-shadow: none !important;
+}
+.brand, .wordmark { color: var(--ink) !important; font-weight: 800 !important; letter-spacing: -1px !important; }
+.brand span { color: var(--lav-dark) !important; }
+.nav-link, .nav-links a, .main-nav a {
+  color: #716b79 !important;
+  border-radius: 11px !important;
+  font-weight: 600 !important;
+  transition: background .18s ease, color .18s ease;
+}
+.nav-link:hover, .nav-link.active, .nav-links a:hover, .nav-links a.active,
+.main-nav a:hover, .main-nav a.active {
+  background: var(--lav) !important;
+  color: #514465 !important;
+}
+.nav-label, .workspace-label { color: var(--muted) !important; }
+.sidebar-bottom { border-color: var(--line) !important; }
+.logout-button, .logout-link { color: var(--muted) !important; }
+
+/* Shared content surfaces */
+.main-content, .main { background: transparent !important; }
+.topbar { border-color: var(--line) !important; }
+.eyebrow { color: var(--lav-dark) !important; }
+.panel, .content-card, .content-panel, .summary > div, .notice-card,
+.summary-card, .stat, .stat-card {
+  border-color: var(--line) !important;
+  box-shadow: var(--shadow) !important;
+}
+.panel, .content-card, .content-panel { background: var(--paper) !important; border-radius: 19px !important; }
+.stat-card, .stat { background: linear-gradient(135deg, #fffdfa, #f6f0f7) !important; border-radius: 17px !important; }
+.stat-card.rose, .stat.rose { background: #fbf0f1 !important; }
+.stat-card.blue, .stat.blue { background: #f0f5fa !important; }
+.button-primary, .primary-button, .btn-primary, .button:not(.button-soft):not(.button-plain) {
+  background: var(--lav-dark) !important;
+  border-color: var(--lav-dark) !important;
+  color: #fff !important;
+  border-radius: 11px !important;
+}
+.button-soft, .button-plain, .secondary-button, .soft-button, .btn-soft {
+  background: var(--lav) !important;
+  border-color: var(--lav) !important;
+  color: #594a70 !important;
+  border-radius: 11px !important;
+}
+.button-plain, .btn-outline { background: var(--paper) !important; border-color: var(--line) !important; color: var(--ink) !important; }
+input, select, textarea, .control {
+  border-color: #e7dfe7 !important;
+  border-radius: 11px !important;
+  color: var(--ink) !important;
+}
+input:focus, select:focus, textarea:focus, .control:focus {
+  border-color: #b9a8cf !important;
+  box-shadow: 0 0 0 3px #e8e0f377 !important;
+  outline: none !important;
+}
+th { color: var(--muted) !important; }
+td, th { border-color: var(--line) !important; }
+
+/* Dashboard and feature-page headings */
+.page-heading h1, .welcome-heading h1, .intro h1 { color: var(--ink) !important; }
+.page-heading p, .subtitle, .subheading, .muted { color: var(--muted) !important; }
+
+/* Standalone pages use the same width, surfaces and header treatment */
+.shell, .page-shell {
+  width: min(1160px, calc(100% - 48px)) !important;
+  max-width: 1160px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  color: var(--ink) !important;
+}
+.shell > .topbar, .page-shell > .topbar {
+  min-height: 72px;
+  padding: 12px 0 18px !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+.shell .intro, .page-shell .page-heading { padding-top: 34px !important; }
+.shell .summary > div, .summary-card, .content-card {
+  border-radius: 18px !important;
+}
+.shell .notice-card, .transfer-row, .history-row, .member-row, .result-row {
+  background: var(--paper) !important;
+  border-color: var(--line) !important;
+  border-radius: 14px !important;
+}
+.filter { border-color: var(--line) !important; }
+.filter.active { background: var(--lav) !important; border-color: var(--lav) !important; color: #594a70 !important; }
+
+/* Create-group and authentication pages retain their focused layouts */
+.create-wrap, .auth-page { color: var(--ink) !important; }
+.create-card, .auth-card { background: var(--paper) !important; border: 1px solid var(--line) !important; border-radius: 22px !important; box-shadow: var(--shadow) !important; }
+.auth-aside { background: linear-gradient(145deg, #eee7f5, #f7e9ec 72%, #f4edf6) !important; }
+.type-option.selected { border-color: #c8bad8 !important; background: #f6f1fa !important; }
+
+/* Responsive consistency */
+@media (max-width: 900px) {
+  .shell, .page-shell { width: min(100% - 30px, 1160px) !important; }
+}
+@media (max-width: 620px) {
+  .shell, .page-shell { width: calc(100% - 28px) !important; }
+  .summary-grid { grid-template-columns: 1fr !important; }
+  .page-heading, .intro { align-items: flex-start !important; }
+}
+
+/* Logged-in secondary pages share the dashboard sidebar as well. */
+.unified-page-layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.unified-sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 25px 16px;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.unified-sidebar .brand { display: block; padding: 5px 12px 25px; font-size: 25px; }
+.unified-sidebar .nav-label { padding: 14px 12px 9px; font-size: 10px; letter-spacing: 1.6px; }
+.unified-sidebar .nav-links { display: grid; gap: 4px; }
+.unified-sidebar .nav-links a { display: block; padding: 11px 13px; font-size: 12.5px; }
+.unified-sidebar .sidebar-bottom { margin-top: auto; padding: 22px 10px 0; }
+.unified-sidebar .logout-button { display: block; text-align: center; text-decoration: none; padding: 11px; border: 1px solid var(--line); border-radius: 11px; font-size: 12px; font-weight: 700; }
+.unified-page-layout > .shell,
+.unified-page-layout > .page-shell {
+  width: 100% !important;
+  max-width: 1240px !important;
+  min-width: 0;
+  margin: 0 auto !important;
+  padding: 32px clamp(17px, 3.5vw, 48px) 50px !important;
+}
+.unified-page-layout .topbar { min-height: 54px; }
+.unified-page-layout .shell > .topbar { padding: 0 0 20px !important; }
+@media (max-width: 900px) {
+  .unified-page-layout { grid-template-columns: 1fr; }
+  .unified-sidebar { position: relative; height: auto; max-height: none; padding: 12px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .unified-sidebar .brand { padding: 5px 8px 10px; }
+  .unified-sidebar .nav-label, .unified-sidebar .sidebar-bottom { display: none; }
+  .unified-sidebar .nav-links { display: flex; overflow-x: auto; gap: 4px; }
+  .unified-sidebar .nav-links a { white-space: nowrap; }
+  .unified-page-layout > .shell, .unified-page-layout > .page-shell { padding: 23px 15px 40px !important; }
+}
+
+/* Keep dynamically rendered feature controls consistent with workspace pages. */
+.button.soft { background: var(--lav) !important; border-color: var(--lav) !important; color: #594a70 !important; }
+.button.rose { background: var(--rose) !important; border-color: var(--rose) !important; color: #805965 !important; }
+.button.blue { background: var(--blue) !important; border-color: var(--blue) !important; color: #526d87 !important; }
+.top-avatar { object-fit: cover; flex: 0 0 auto; }
+#page-message.message { margin: 0 0 16px; }
+
+/* Feature pages use the same controls and surfaces as Groups, Expenses and Insights. */
+.button.soft { background: var(--lav) !important; border-color: var(--lav) !important; color: #594a70 !important; }
+.button.rose { background: var(--rose) !important; border-color: var(--rose) !important; color: #805965 !important; }
+.button.blue { background: var(--blue) !important; border-color: var(--blue) !important; color: #526d87 !important; }
+.top-avatar { object-fit: cover; flex: 0 0 auto; }

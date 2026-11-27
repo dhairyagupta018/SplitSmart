@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Settlements · SplitSmart</title>
+  <link rel="stylesheet" href="css/settlements.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="dashboard.html">SplitSmart</a>
+      <nav><a href="dashboard.html">Dashboard</a><a href="groups.html">Groups</a><a class="active" href="settlements.html">Settlements</a></nav>
+    </header>
+    <main>
+      <section class="page-heading">
+        <div><p class="eyebrow">CLOSE THE LOOP</p><h1>Settlements</h1><p class="muted">Clear balances, make payments, and keep a shared record.</p></div>
+        <label class="group-picker">Choose group<select id="group-select"><option value="">Loading your groups…</option></select></label>
+      </section>
+      <div id="page-status" class="notice" role="status" hidden></div>
+      <section class="summary-grid" aria-label="Group balance summary">
+        <article class="summary-card lilac"><span>Total you owe</span><strong id="you-owe">₹0.00</strong><small>Across this group</small></article>
+        <article class="summary-card rose"><span>Total owed to you</span><strong id="owed-to-you">₹0.00</strong><small>Across this group</small></article>
+        <article class="summary-card blue"><span>Pending confirmations</span><strong id="pending-count">0</strong><small>Payments awaiting action</small></article>
+      </section>
+      <section class="content-card">
+        <div class="section-heading"><div><p class="eyebrow">SUGGESTED TRANSFERS</p><h2>Who pays whom</h2></div><span class="subtle-pill">Optimized suggestions</span></div>
+        <div id="suggestions" class="suggestions"><div class="empty-state">Choose a group to see its balances.</div></div>
+      </section>
+      <section class="content-card">
+        <div class="section-heading"><div><p class="eyebrow">PAYMENT ACTIVITY</p><h2>Settlement history</h2></div></div>
+        <div id="history" class="history-list"><div class="empty-state">No settlement activity yet.</div></div>
+      </section>
+      <p class="footnote">SplitSmart records payment status based on member confirmation. Opening a UPI app does not itself verify or complete a payment.</p>
+    </main>
+  </div>
+  <script type="module" src="js/settlements.js"></script>
+</body>
+</html>
